@@ -120,6 +120,24 @@ function Projects() {
 
   const personalProjects: ProjectItem[] = [
     {
+      title: "Waypoint",
+      description:
+        "Personal trip planner for discovering places, saving notes, and organizing day-by-day itineraries. Combines Google Places search and synchronized map markers with Clerk authentication, a Go API, and PostgreSQL persistence.",
+      technologies: [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Go",
+        "PostgreSQL",
+        "Clerk",
+        "Google Maps API",
+        "Google Places API",
+      ],
+      githubLink: "https://github.com/thomxsnguyen/waypoint",
+      imageUrl: "/waymo.png",
+      imagePosition: "object-top",
+    },
+    {
       title: "Distributed Job Queue",
       description:
         "Runs background jobs across multiple workers and tracks their progress in a React dashboard. Built to demonstrate reliable job processing with Go and PostgreSQL, using repository dependency audits as a practical example.",
