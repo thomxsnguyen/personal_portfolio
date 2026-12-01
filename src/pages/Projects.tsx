@@ -138,9 +138,9 @@ function Projects() {
       imagePosition: "object-top",
     },
     {
-      title: "Distributed Job Queue",
+      title: "Package Risk Engine",
       description:
-        "Runs background jobs across multiple workers and tracks their progress in a React dashboard. Built to demonstrate reliable job processing with Go and PostgreSQL, using repository dependency audits as a practical example.",
+        "Analyzes npm packages for known vulnerabilities, release history, and dependency risks. Uses distributed Go workers and PostgreSQL to process package audits, with a React dashboard for exploring findings, tracking crawl progress, and reviewing risk evidence.",
       technologies: ["Go", "PostgreSQL", "React"],
       githubLink: "https://github.com/thomxsnguyen/dependecy-graph-auditor",
       imageUrl: "/dependency_graph_auditor.png",
@@ -164,22 +164,6 @@ function Projects() {
       imagePosition: "object-top",
     },
     {
-      title: "Mock Sports Betting Platform",
-      description:
-        "Mobile app prototype for sports betting built with React Native and Expo. Features NativeWind styling, React Context state management, and real-time odds display mockups.",
-      technologies: [
-        "React Native",
-        "Expo",
-        "TypeScript",
-        "NativeWind",
-        "Tailwind CSS",
-      ],
-      demoLink: "https://sportstake.vercel.app",
-      githubLink: "https://github.com/thomxsnguyen/sportstake",
-      imageUrl: "/sportsstakeproject.png",
-      videoUrl: "/mockuprecording (2).mov",
-    },
-    {
       title: "ArtistShuffler",
       description:
         "Full-stack Spotify playlist generator with Flask backend, React/TypeScript frontend, OAuth 2.0 auth, and real-time artist search via Spotipy API.",
@@ -193,6 +177,7 @@ function Projects() {
       ],
       githubLink: "https://github.com/thomxsnguyen/ArtistBlender",
       imageUrl: "/artistblender.png",
+      videoUrl: "/artistshuffler-demo.mp4",
     },
   ];
 
@@ -568,6 +553,7 @@ function Projects() {
             {/* Close Button */}
             <button
               onClick={() => setVideoModal(null)}
+              aria-label="Close demo"
               className="absolute -top-12 right-0 p-2 text-neutral-400 hover:text-white transition-colors"
             >
               <svg
@@ -589,6 +575,7 @@ function Projects() {
               src={videoModal}
               className="w-full rounded-lg shadow-2xl"
               controls
+              playsInline
               autoPlay
               onClick={(e) => e.stopPropagation()}
             />

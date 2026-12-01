@@ -9,11 +9,30 @@ interface ProjectItem {
   githubLink?: string;
   imageUrl?: string;
   imagePosition?: string;
+  videoUrl?: string;
 }
 
 function PersonalProjects() {
   const sectionRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [videoModal, setVideoModal] = useState<string | null>(null);
+
+  // Close video modal on escape key
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setVideoModal(null);
+      }
+    };
+    if (videoModal) {
+      document.addEventListener("keydown", handleEscape);
+      document.body.style.overflow = "hidden";
+    }
+    return () => {
+      document.removeEventListener("keydown", handleEscape);
+      document.body.style.overflow = "unset";
+    };
+  }, [videoModal]);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -56,9 +75,9 @@ function PersonalProjects() {
       imagePosition: "object-top",
     },
     {
-      title: "Distributed Job Queue",
+      title: "Package Risk Engine",
       description:
-        "Runs background jobs across multiple workers and tracks their progress in a React dashboard. Built to demonstrate reliable job processing with Go and PostgreSQL, using repository dependency audits as a practical example.",
+        "Analyzes npm packages for known vulnerabilities, release history, and dependency risks. Uses distributed Go workers and PostgreSQL to process package audits, with a React dashboard for exploring findings, tracking crawl progress, and reviewing risk evidence.",
       technologies: ["Go", "PostgreSQL", "React"],
       githubLink: "https://github.com/thomxsnguyen/dependecy-graph-auditor",
       imageUrl: "/dependency_graph_auditor.png",
@@ -82,21 +101,6 @@ function PersonalProjects() {
       imagePosition: "object-top",
     },
     {
-      title: "Mock Sports Betting Platform",
-      description:
-        "Mobile app prototype for sports betting built with React Native and Expo. Features NativeWind styling, React Context state management, and real-time odds display mockups.",
-      technologies: [
-        "React Native",
-        "Expo",
-        "TypeScript",
-        "NativeWind",
-        "Tailwind CSS",
-      ],
-      demoLink: "https://sportstake.vercel.app",
-      githubLink: "https://github.com/thomxsnguyen/sportstake",
-      imageUrl: "/sportsstakeproject.png",
-    },
-    {
       title: "ArtistShuffler",
       description:
         "Full-stack Spotify playlist generator with Flask backend, React/TypeScript frontend, OAuth 2.0 auth, and real-time artist search via Spotipy API.",
@@ -110,13 +114,7 @@ function PersonalProjects() {
       ],
       githubLink: "https://github.com/thomxsnguyen/ArtistBlender",
       imageUrl: "/artistblender.png",
-    },
-    {
-      title: "Personal Portfolio",
-      description:
-        "Responsive portfolio website built with React and TypeScript featuring a dark minimalist design with snow particle animations. Implements component-based architecture with dynamic viewport detection and smooth scroll navigation.",
-      technologies: ["React", "TypeScript", "Tailwind CSS", "Vite"],
-      githubLink: "https://github.com/thomxsnguyen/personal_portfolio",
+      videoUrl: "/artistshuffler-demo.mp4",
     },
   ];
 
@@ -209,7 +207,24 @@ function PersonalProjects() {
               )}
 
               <div className="flex gap-3 pt-2">
-                {project.demoLink && (
+                {project.videoUrl ? (
+                  <button
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      setVideoModal(project.videoUrl!);
+                    }}
+                    className="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-neutral-100 text-neutral-900 text-sm font-medium rounded-lg hover:bg-white transition-all duration-300"
+                  >
+                    <svg
+                      className="w-4 h-4"
+                      fill="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                    Watch Demo
+                  </button>
+                ) : project.demoLink ? (
                   <a
                     href={project.demoLink}
                     target="_blank"
@@ -231,14 +246,14 @@ function PersonalProjects() {
                     </svg>
                     Live Demo
                   </a>
-                )}
+                ) : null}
                 {project.githubLink && (
                   <a
                     href={project.githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
                     className={`${
-                      project.demoLink ? "" : "flex-1"
+                      project.demoLink || project.videoUrl ? "" : "flex-1"
                     } inline-flex items-center justify-center gap-2 px-4 py-2.5 border border-neutral-700 text-neutral-300 text-sm font-medium rounded-lg hover:bg-neutral-800 hover:text-neutral-100 transition-all duration-300`}
                   >
                     <svg
@@ -256,6 +271,45 @@ function PersonalProjects() {
           </div>
         ))}
       </div>
+      {/* Video Modal */}
+      {videoModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm"
+          onClick={() => setVideoModal(null)}
+        >
+          <div className="relative w-full max-w-5xl mx-4">
+            {/* Close Button */}
+            <button
+              onClick={() => setVideoModal(null)}
+              aria-label="Close demo"
+              className="absolute -top-12 right-0 p-2 text-neutral-400 hover:text-white transition-colors"
+            >
+              <svg
+                className="w-8 h-8"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+            {/* Video */}
+            <video
+              src={videoModal}
+              className="w-full rounded-lg shadow-2xl"
+              controls
+              playsInline
+              autoPlay
+              onClick={(e) => e.stopPropagation()}
+            />
+          </div>
+        </div>
+      )}
     </section>
   );
 }

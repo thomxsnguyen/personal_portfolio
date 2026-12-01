@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Original demo recording (the web MP4 is in public/)
+/artistshufflerdemo.mov
