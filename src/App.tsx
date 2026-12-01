@@ -21,9 +21,7 @@ function MainPage({ isMobile }: { isMobile: boolean }) {
           count={isMobile ? 40 : 100}
         />
         <main className="relative z-[1] flex flex-col items-center justify-center w-full overflow-x-hidden pt-16 bg-transparent">
-          <div className="py-10 bg-transparent">
-            <HomePage name="thomas nguyen" />
-          </div>
+          <HomePage name="thomas nguyen" />
           <Projects />
           <Contact />
         </main>

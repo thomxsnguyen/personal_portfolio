@@ -1,4 +1,3 @@
-import { useEffect, useRef, useState } from "react";
 import TypeWriter from "../components/TypeWriter";
 
 interface HomePageProps {
@@ -6,48 +5,14 @@ interface HomePageProps {
 }
 
 function HomePage({ name }: HomePageProps) {
-  const [isVisible, setIsVisible] = useState(false);
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      {
-        threshold: 0.2,
-        rootMargin: "-100px",
-      },
-    );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
-  }, []);
-
   return (
     <section
-      ref={sectionRef}
       id="home"
-      className={`flex flex-col items-center justify-center pt-32 md:pt-40 transition-all duration-[1500ms] ease-out overflow-x-hidden ${
-        isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-      }`}
-      style={{
-        paddingBottom: "20vh",
-        minHeight: "100vh",
-      }}
+      className="w-full flex flex-col items-center justify-center pt-8 md:pt-12 pb-6 md:pb-8 overflow-x-hidden"
     >
       <div className="w-full max-w-5xl mx-auto px-4">
         {/* Hero Section */}
-        <div className="flex items-center justify-center mb-16">
+        <div className="flex items-center justify-center">
           {/* Hero Text */}
           <div className="flex flex-col items-center text-center">
             <div className="overflow-hidden mb-1">
@@ -125,57 +90,6 @@ function HomePage({ name }: HomePageProps) {
           </div>
         </div>
 
-        {/* Divider */}
-        <div className="w-40 h-px bg-neutral-700 mx-auto my-12 font-extralight"></div>
-
-        {/* Experience Section */}
-        <div className="w-full max-w-lg mx-auto text-center">
-          <p className="text-xs text-neutral-500 uppercase tracking-wider mb-4 font-extralight">
-            Experience
-          </p>
-          <div className="space-y-3">
-            <div>
-              <p className="text-sm text-neutral-100 font-medium">
-                Raytheon (RTX)
-              </p>
-              <p className="text-xs text-neutral-500">
-                Software Engineer Intern (Jun 2026 – Aug 2026)
-              </p>
-            </div>
-            <div>
-              <p className="text-sm text-neutral-100 font-medium">dapLab</p>
-              <p className="text-xs text-neutral-500">
-                Research Assistant (Oct 2025 – May 2026)
-              </p>
-            </div>
-            <div>
-              <p className="text-sm text-neutral-100 font-medium">
-                SportsStake
-              </p>
-              <p className="text-xs text-neutral-500">
-                Software Engineer Intern (Jun 2025 – Sep 2025)
-              </p>
-            </div>
-            <div>
-              <p className="text-sm text-neutral-100 font-medium">UCI CCNL</p>
-              <p className="text-xs text-neutral-500">
-                Research Assistant (Jan 2025 – Jun 2025)
-              </p>
-            </div>
-            <div>
-              <p className="text-sm text-neutral-100 font-medium">UCI Calit2</p>
-              <p className="text-xs text-neutral-500">
-                ML Research Assistant (Oct 2024 – May 2025)
-              </p>
-            </div>
-            <div>
-              <p className="text-sm text-neutral-100 font-medium">BRSS</p>
-              <p className="text-xs text-neutral-500">
-                Software Developer Intern (Jun 2024 – Sep 2024)
-              </p>
-            </div>
-          </div>
-        </div>
       </div>
     </section>
   );

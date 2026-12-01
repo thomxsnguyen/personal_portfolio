@@ -185,7 +185,7 @@ function Projects() {
     <section
       ref={sectionRef}
       id="projects"
-      className={`w-full max-w-6xl mx-auto px-4 md:px-6 pt-24 md:pt-32 pb-24 md:pb-48 overflow-x-hidden transition-all duration-1000 ${
+      className={`w-full max-w-6xl mx-auto px-4 md:px-6 pt-6 md:pt-8 pb-24 md:pb-48 overflow-x-hidden transition-all duration-1000 ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
       }`}
     >
