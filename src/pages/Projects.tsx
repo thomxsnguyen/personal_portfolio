@@ -161,6 +161,7 @@ function Projects() {
       ],
       githubLink: "https://github.com/thomxsnguyen/pc_diagnostic",
       imageUrl: "/pc_diagnostic.png",
+      videoUrl: "/pc-diagnostic-demo.mp4",
       imagePosition: "object-top",
     },
     {
