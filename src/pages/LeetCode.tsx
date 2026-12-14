@@ -42,7 +42,7 @@ function LeetCode({ username = "your-username" }: LeetCodeProps) {
           if (res.ok) {
             data = await res.json();
           }
-        } catch (e) {
+        } catch {
           console.log("Primary API failed, trying backup...");
         }
 
@@ -129,9 +129,7 @@ function LeetCode({ username = "your-username" }: LeetCodeProps) {
     }
 
     return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
+      observer.disconnect();
     };
   }, []);
 
