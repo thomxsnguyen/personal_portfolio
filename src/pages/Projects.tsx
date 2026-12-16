@@ -132,6 +132,7 @@ function Projects() {
         "Google Places API",
       ],
       githubLink: "https://github.com/thomxsnguyen/waypoint",
+      videoUrl: "/waypoint-demo.mp4",
       imageUrl: "/waymo.png",
       imagePosition: "object-top",
     },
